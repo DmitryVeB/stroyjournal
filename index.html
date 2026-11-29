@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>СтройЖурнал — всё по объекту</title>
+  <meta name="description" content="Понятный журнал стройки: работы, фотографии, расходы и отчёт заказчику.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-main">
+      <a class="brand" href="#dashboard" data-route="dashboard"><span class="brand-house">⌂</span><span><strong>СтройЖурнал</strong><small>Всё по объекту в одном месте</small></span></a>
+      <div class="foreman"><span>Прораб по объекту</span><strong>Илья Воронов · +7 999 128-45-70</strong></div>
+      <button class="primary" id="open-entry">Добавить работу</button>
+    </div>
+    <nav aria-label="Разделы сайта">
+      <button class="nav active" data-route="dashboard">Объекты</button>
+      <button class="nav" data-route="project">Журнал работ</button>
+      <button class="nav" data-route="report">Отчёт заказчику</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view active" id="dashboard">
+      <div class="welcome">
+        <div><span class="overline">Рабочий кабинет</span><h1>Добрый день, Андрей</h1><p>Здесь видно, что сделано на объектах, сколько потрачено и что запланировано дальше.</p></div>
+        <button class="secondary" data-route="report">Показать отчёт заказчику</button>
+      </div>
+
+      <article class="main-project" data-route="project">
+        <img src="assets/house-progress.png" alt="Строительство частного дома">
+        <div class="project-info">
+          <div class="status-line"><span class="status done">Работы идут по плану</span><span>Обновлено сегодня в 16:40</span></div>
+          <h2>Дом 120 м² в деревне Лесная</h2>
+          <p>Заказчик — Алексей Морозов</p>
+          <div class="stage-line"><span class="stage complete">Фундамент</span><span class="stage complete">Стены</span><span class="stage current">Кровля</span><span class="stage">Инженерия</span><span class="stage">Отделка</span></div>
+          <div class="project-facts"><span><small>Готовность</small><strong>68%</strong></span><span><small>Потрачено</small><strong>3 298 000 ₽</strong></span><span><small>Сдача дома</small><strong>18 декабря</strong></span></div>
+          <div class="next-step"><strong>Что дальше:</strong> закончить электрику второго этажа и начать подготовку фасада.</div>
+        </div>
+      </article>
+
+      <div class="block-title"><div><h2>Остальные объекты</h2><p>Коротко о текущем состоянии</p></div></div>
+      <div class="other-projects">
+        <article><img src="assets/roof-progress.png" alt="Ремонт кровли"><div><span class="status wait">Подготовка</span><h3>Ремонт кровли</h3><p>Сергиев Посад</p><strong>Материал привезён, начинаем 30 ноября</strong></div></article>
+        <article><img src="assets/electric-progress.png" alt="Монтаж инженерных систем"><div><span class="status question">Ждём согласования</span><h3>Инженерные системы</h3><p>Красногорск</p><strong>Нужно выбрать расположение щита</strong></div></article>
+      </div>
+
+      <div class="block-title"><div><h2>Что произошло сегодня</h2><p>Последние записи бригадиров</p></div></div>
+      <div class="activity" id="dashboard-feed"></div>
+    </section>
+
+    <section class="view" id="project">
+      <div class="object-heading"><div><span class="overline">Объект СК-2026-041</span><h1>Дом 120 м² в деревне Лесная</h1><p>Заказчик Алексей Морозов · сдача 18 декабря</p></div><button class="secondary" data-route="report">Сформировать отчёт</button></div>
+      <div class="object-photo"><img src="assets/house-progress.png" alt="Текущее состояние дома"><div><strong>Готовность 68%</strong><span>Работы идут по графику</span></div></div>
+      <div class="object-layout">
+        <div>
+          <div class="block-title journal-title"><div><h2>Журнал работ</h2><p>Фотографии и комментарии с объекта</p></div><div class="filters"><button class="chip active" data-filter="all">Все записи</button><button class="chip" data-filter="work">Работы</button><button class="chip" data-filter="issue">Согласования</button></div></div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+        <aside class="object-aside">
+          <article><h3>По объекту</h3><dl><div><dt>Начали</dt><dd>12 августа</dd></div><div><dt>Ответственный</dt><dd>Илья Воронов</dd></div><div><dt>Работает</dt><dd>6 человек</dd></div><div><dt>Гарантия</dt><dd>24 месяца</dd></div></dl></article>
+          <article><h3>Деньги</h3><dl><div><dt>По договору</dt><dd>4 850 000 ₽</dd></div><div><dt>Выполнено</dt><dd>3 298 000 ₽</dd></div><div><dt>Доп. работы</dt><dd>86 400 ₽</dd></div></dl></article>
+          <div class="help-box"><strong>Есть вопрос по объекту?</strong><p>Позвоните прорабу или оставьте комментарий к нужной работе.</p><a href="tel:+79991284570">Позвонить Илье</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="report">
+      <div class="report-actions"><button class="secondary" data-route="project">Вернуться к журналу</button><div><button class="secondary" id="copy-link">Скопировать ссылку</button><button class="primary" id="print-report">Сохранить в PDF</button></div></div>
+      <article class="report-paper">
+        <header><div><strong class="report-brand">СТРОЙЖУРНАЛ</strong><p>Отчёт для заказчика</p></div><div><strong>20–26 ноября 2026</strong><span>Отчёт № 12</span></div></header>
+        <div class="report-title"><span>Дом 120 м² · деревня Лесная</span><h1>Работы идут по плану</h1><p>За неделю готовность объекта выросла с 60% до 68%.</p></div>
+        <div class="report-numbers"><span><small>Готовность дома</small><strong>68%</strong></span><span><small>Выполнено работ</small><strong>3 298 000 ₽</strong></span><span><small>Плановая сдача</small><strong>18 декабря</strong></span></div>
+        <h2>Что сделали за неделю</h2>
+        <div class="report-item"><img src="assets/roof-progress.png" alt="Готовая кровля"><div><span class="status done">Готово</span><h3>Закончили кровлю</h3><p>Уложили металлочерепицу, установили конёк и водостоки. Проверили герметичность — замечаний нет.</p><ul><li>Площадь кровли — 186 м²</li><li>Работу принял технадзор</li><li>Стоимость — 412 000 ₽</li></ul></div></div>
+        <div class="report-item"><img src="assets/electric-progress.png" alt="Монтаж электрики"><div><span class="status wait">Сделано на 70%</span><h3>Продолжаем электрику</h3><p>Собрали щит первого этажа и проложили основные кабели. На следующей неделе закончим второй этаж.</p><ul><li>Установлено 38 электроточек</li><li>По смете отклонений нет</li></ul></div></div>
+        <div id="custom-report-entries"></div>
+        <div class="foreman-note"><strong>Комментарий прораба</strong><p>На следующей неделе завершаем электрику и начинаем фасад. Дополнительных решений от заказчика сейчас не требуется.</p></div>
+        <footer><span>Прораб<br><strong>Илья Воронов</strong></span><span>Телефон<br><strong>+7 999 128-45-70</strong></span><span>Дата отчёта<br><strong>26 ноября 2026</strong></span></footer>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="entry-dialog"><form id="entry-form"><div class="modal-head"><div><span class="overline">Новая запись</span><h2>Что сделали сегодня?</h2></div><button type="button" data-close-dialog aria-label="Закрыть">×</button></div><label>Название работы<input name="title" required maxlength="80" placeholder="Например, закончили монтаж окон"></label><label>Комментарий бригадира<textarea name="text" required maxlength="240" placeholder="Что сделали и что будет дальше"></textarea></label><div class="form-row"><label>Тип записи<select name="type"><option value="work">Выполненная работа</option><option value="issue">Нужно согласовать</option></select></label><label>Расход, ₽<input name="amount" inputmode="numeric" placeholder="0"></label></div><label class="visibility"><input type="checkbox" name="visible" checked> Добавить в отчёт заказчику</label><div class="modal-actions"><button type="button" data-close-dialog class="secondary">Отмена</button><button type="submit" class="primary">Сохранить</button></div></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
