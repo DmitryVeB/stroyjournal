@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <title>АвтоМастер 72 — согласование работ</title>
+  <meta name="description" content="Демонстрация понятного согласования дополнительных работ автосервиса.">
+  <link rel="stylesheet" href="autoservice.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="autoservice.html" aria-label="АвтоМастер 72">
+      <span class="brand-mark">АМ</span><span><strong>АвтоМастер 72</strong><small>Согласование заказа № 184</small></span>
+    </a>
+    <a class="phone" href="tel:+73452555072">+7 3452 555-072</a>
+  </header>
+
+  <main>
+    <section class="notice"><strong>Демонстрационный пример</strong><span>Сервис, автомобиль и цены вымышлены.</span></section>
+
+    <section class="intro">
+      <div><span class="eyebrow">Результат диагностики</span><h1>Нужно Ваше решение по двум работам</h1><p>Мы нашли дополнительные неисправности. Посмотрите фотографии, стоимость и влияние на срок — каждую работу можно согласовать отдельно.</p></div>
+      <div class="car-card"><span>Kia Rio</span><strong>2018 · А123ВС 72</strong><small>Приёмщик: Михаил</small></div>
+    </section>
+
+    <section class="original">
+      <div><span>Первоначальный заказ</span><strong>Замена передних тормозных колодок</strong></div>
+      <div><span>Согласовано</span><strong>6 800 ₽</strong></div>
+      <div><span>Готовность</span><strong>Сегодня, 18:00</strong></div>
+    </section>
+
+    <div class="section-head"><div><span class="eyebrow">Обнаружено при осмотре</span><h2>Дополнительные рекомендации</h2></div><span class="counter" id="decision-count">0 из 2 решений</span></div>
+
+    <section class="repairs" id="repairs" aria-live="polite"></section>
+
+    <section class="summary" id="summary">
+      <div><span>Было</span><strong>6 800 ₽</strong><small>готовность в 18:00</small></div>
+      <div class="arrow">→</div>
+      <div><span>После Вашего решения</span><strong id="total">6 800 ₽</strong><small id="deadline">готовность в 18:00</small></div>
+      <button id="confirm" disabled>Подтвердить решения</button>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <div class="result-icon">✓</div><div><h2>Решения сохранены</h2><p id="result-text"></p><small>Демонстрация: данные никуда не отправлены.</small></div>
+    </section>
+
+    <section class="help"><div><strong>Остались вопросы?</strong><p>Позвоните приёмщику — он объяснит результаты диагностики простыми словами.</p></div><a href="tel:+73452555072">Позвонить Михаилу</a></section>
+  </main>
+
+  <footer><span>Пример создан сервисом <strong>«Согласовано»</strong></span><a href="autoservice-outreach.html">Для автосервиса</a></footer>
+  <script src="autoservice.js"></script>
+</body>
+</html>
