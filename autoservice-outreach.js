@@ -3,7 +3,7 @@ const storageKey="autoservice.outreach.statuses";
 let statuses={};try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");if(saved&&typeof saved==="object"&&!Array.isArray(saved))statuses=saved}catch{localStorage.removeItem(storageKey)}
 const $=selector=>document.querySelector(selector);
 const escapeHtml=value=>String(value??"").replace(/[&<>'"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"})[char]);
-const message=item=>`Здравствуйте! Посмотрел, что ${item.name} занимается направлением «${item.focus}». Сделал короткое демо для автосервиса: мастер показывает клиенту неисправность, цену и срок по одной ссылке, а клиент отдельно согласовывает каждую работу. Для Вас особенно может быть полезно ${item.note}. Можно отправить пример? Ничего подключать и оплачивать не нужно.`;
+const message=item=>`Здравствуйте! Посмотрел, что ${item.name} занимается направлением «${item.focus}». Сделал короткое демо для автосервиса: мастер показывает клиенту неисправность, цену и срок по одной ссылке, а клиент отдельно согласовывает каждую работу. Для Вас особенно может быть полезно ${item.note}. Вот готовый пример: https://dmitryveb.github.io/stroyjournal/autoservice.html Если формат пригодится, могу бесплатно настроить пилот на одном заказе. Ничего подключать и оплачивать не нужно.`;
 function toast(text){const node=$("#toast");node.textContent=text;node.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>node.classList.remove("show"),2200)}
 function current(item){return statuses[item.contact]||"new"}
 function save(){localStorage.setItem(storageKey,JSON.stringify(statuses))}
